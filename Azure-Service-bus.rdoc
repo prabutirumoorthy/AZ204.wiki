@@ -70,8 +70,6 @@ This guide provides basic usage examples of Azure Service Bus, including Queue, 
 ```bash
 dotnet add package Azure.Messaging.ServiceBus
 
- Send a Message queue
-```
 using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
@@ -83,8 +81,6 @@ await sender.SendMessageAsync(message);
 Console.WriteLine("Message sent to Queue");
 
 
- Receive a message queue 
-```
 using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
