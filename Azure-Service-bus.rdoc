@@ -1,0 +1,162 @@
+# Azure Service Bus Guide
+
+## 📨 Queue
+
+A **Queue** is a middle layer used to pass messages. It does not store messages permanently.
+
+- Supports **one-to-one communication**
+
+### 🔹 Sending and Receiving
+
+- Use the `ServiceBusSender` class to **send messages**
+- Two main receiving modes:
+  - **Receive and Delete**: Deletes the message immediately after receiving
+  - **Receive and Lock**: Locks the message for processing; you must explicitly complete it
+
+### 🔹 Peek
+
+- **Peek**: View messages without removing them from the queue
+
+### 🕒 Time to Live (TTL)
+
+- **TTL** determines how long a message remains active before it's discarded
+
+### ❌ Dead Letter Queue (DLQ)
+
+- Messages are moved to the **DLQ** if:
+  - TTL expires
+  - Max delivery count is reached
+  - Explicit dead-lettering occurs
+
+### 🔁 Avoid Duplication
+
+- Set a **MessageId** to prevent processing of duplicate messages
+
+---
+
+## 📣 Topics and Subscriptions
+
+**Topics** support **one-to-many communication** — messages are broadcast to multiple subscribers.
+
+### 🔹 Structure
+
+- Use the same `ServiceBusClient`, `Sender`, and `Receiver` objects as with queues
+- Subscriptions act like **virtual queues**
+
+### 🔍 Filters
+
+#### 1. Correlation Filter
+
+- Based on message properties (e.g., `MessageId`, `Label`, custom attributes)
+- **Faster** than SQL filters
+
+#### 2. SQL Filter
+
+- Uses SQL-like conditions to route messages
+- Example:  
+  ```sql
+  category = 'Developer'
+# 📘 Azure Service Bus Documentation
+
+This guide provides basic usage examples of Azure Service Bus, including Queue, Topic/Subscription, and Dead Letter Queue (DLQ) handling using the `Azure.Messaging.ServiceBus` package.
+
+---
+
+## ✅ Prerequisites
+
+- Azure Service Bus Namespace with a Queue and a Topic + Subscription.
+- Install NuGet Package:
+
+```bash
+dotnet add package Azure.Messaging.ServiceBus
+
+``` Send a Message queue
+using Azure.Messaging.ServiceBus;
+
+var client = new ServiceBusClient("<connection-string>");
+var sender = client.CreateSender("sample-queue");
+
+var message = new ServiceBusMessage("Hello Azure Queue!");
+await sender.SendMessageAsync(message);
+
+Console.WriteLine("Message sent to Queue");
+
+
+``` Receive a message queue 
+
+using Azure.Messaging.ServiceBus;
+
+var client = new ServiceBusClient("<connection-string>");
+var processor = client.CreateProcessor("sample-queue", new ServiceBusProcessorOptions());
+
+processor.ProcessMessageAsync += async args =>
+{
+    string body = args.Message.Body.ToString();
+    Console.WriteLine($"Received: {body}");
+    await args.CompleteMessageAsync(args.Message);
+};
+
+processor.ProcessErrorAsync += async args =>
+{
+    Console.WriteLine($"Error: {args.Exception.Message}");
+};
+
+await processor.StartProcessingAsync();
+Console.ReadLine();
+await processor.StopProcessingAsync();
+
+***Topic and Subscription – Publish/Subscribe***
+
+Send Message to Topic
+```
+using Azure.Messaging.ServiceBus;
+
+var client = new ServiceBusClient("<connection-string>");
+var sender = client.CreateSender("sample-topic");
+
+var message = new ServiceBusMessage("Hello Topic Subscriber!");
+await sender.SendMessageAsync(message);
+
+Console.WriteLine("Message sent to Topic");
+
+Receiva a message from Topic Subscription
+
+```
+using Azure.Messaging.ServiceBus;
+
+var client = new ServiceBusClient("<connection-string>");
+var processor = client.CreateProcessor("sample-topic", "sample-subscription", new ServiceBusProcessorOptions());
+
+processor.ProcessMessageAsync += async args =>
+{
+    string body = args.Message.Body.ToString();
+    Console.WriteLine($"Received from subscription: {body}");
+    await args.CompleteMessageAsync(args.Message);
+};
+
+processor.ProcessErrorAsync += async args =>
+{
+    Console.WriteLine($"Error: {args.Exception.Message}");
+};
+
+await processor.StartProcessingAsync();
+Console.ReadLine();
+await processor.StopProcessingAsync();
+
+
+Read from dead letter queue:
+using Azure.Messaging.ServiceBus;
+
+var client = new ServiceBusClient("<connection-string>");
+var dlqReceiver = client.CreateReceiver("sample-queue", new ServiceBusReceiverOptions
+{
+    SubQueue = SubQueue.DeadLetter
+});
+
+var dlqMessages = await dlqReceiver.ReceiveMessagesAsync(maxMessages: 10);
+
+foreach (var msg in dlqMessages)
+{
+    Console.WriteLine($"DLQ Message: {msg.Body}");
+    await dlqReceiver.CompleteMessageAsync(msg);
+}
