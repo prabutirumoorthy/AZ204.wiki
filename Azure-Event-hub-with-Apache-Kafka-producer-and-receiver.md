@@ -1,27 +1,28 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Here's the <strong>enhanced Markdown version</strong> of your <strong>Azure Event Hub documentation</strong>, including <strong>Apache Kafka-compatible .NET Core code snippets</strong> for both <strong>Sender</strong> (Producer) and <strong>Receiver</strong> (Consumer), fully compatible with <strong>GitHub Markdown</strong>.</p>
-<p>Save it as <code inline="">azure-event-hub-kafka-dotnet.md</code>:</p>
+<!--StartFragment--><html><head></head><body><p>Sure! Below is the <strong>GitHub-compatible Markdown documentation</strong> for <strong>Azure Event Hub with Apache Kafka using .NET Core</strong>, suitable for use in a <code inline="">README.md</code> or documentation page in your GitHub Pages site.</p>
 <hr>
 <pre><code class="language-markdown"># 📘 Azure Event Hub with Apache Kafka - .NET Core Guide
 
-Azure Event Hub is a fully managed, real-time data ingestion service that also offers **Kafka protocol compatibility**. This allows you to use **Apache Kafka SDKs**, including **Confluent.Kafka**, with **Azure Event Hubs**.
+This documentation demonstrates how to use **Azure Event Hub** as a **Kafka-compatible endpoint** using the **Confluent.Kafka** client in **.NET Core**.
+
+Azure Event Hub supports the Kafka protocol, allowing you to integrate it with Kafka-based applications without running your own Kafka infrastructure.
 
 ---
 
 ## ✅ Prerequisites
 
-- Azure Event Hubs Namespace with Kafka enabled.
-- Event Hub name (works like a Kafka topic).
-- SAS key or Azure AD credentials.
+- An **Azure Event Hub Namespace** with Kafka protocol **enabled** (default).
+- An **Event Hub** (which acts like a Kafka topic).
+- **SAS policy &amp; connection string** with send/receive permissions.
 - Install NuGet package:
 
 ```bash
 dotnet add package Confluent.Kafka
 </code></pre>
 <hr>
-<h2>📥 Kafka Producer (.NET Core)</h2>
-<h3>🔹 Send Events to Event Hub using Kafka Protocol</h3>
+<h2>📥 Kafka Producer in .NET Core</h2>
+<p>This sends messages to Azure Event Hub using Kafka protocol.</p>
 <pre><code class="language-csharp">using Confluent.Kafka;
 
 var config = new ProducerConfig
@@ -47,8 +48,8 @@ for (int i = 0; i &lt; 5; i++)
 }
 </code></pre>
 <hr>
-<h2>📤 Kafka Consumer (.NET Core)</h2>
-<h3>🔹 Receive Events from Event Hub using Kafka Protocol</h3>
+<h2>📤 Kafka Consumer in .NET Core</h2>
+<p>This receives messages from Azure Event Hub using Kafka protocol.</p>
 <pre><code class="language-csharp">using Confluent.Kafka;
 
 var config = new ConsumerConfig
@@ -86,67 +87,89 @@ catch (OperationCanceledException)
 }
 </code></pre>
 <hr>
-<h2>⚠️ Important Notes</h2>
+<h2>📌 Important Notes</h2>
 <ul>
 <li>
-<p>Kafka protocol access uses <strong>port 9093 over TLS</strong>.</p>
+<p>Kafka-compatible endpoint is accessed via port <strong>9093 (TLS)</strong>.</p>
 </li>
 <li>
-<p>SASL/PLAIN mechanism is required; the username must be <strong><code inline="">$ConnectionString</code></strong>, and the password is your <strong>connection string</strong>.</p>
+<p>Username should be <strong><code inline="">$ConnectionString</code></strong>.</p>
 </li>
 <li>
-<p>You must <strong>enable Kafka protocol</strong> on your Event Hub namespace (this is on by default).</p>
+<p>Password should be your <strong>Event Hub connection string</strong>.</p>
+</li>
+<li>
+<p>Event Hub name = Kafka topic name.</p>
+</li>
+<li>
+<p>Kafka support is enabled by default on <strong>Standard</strong> and <strong>Dedicated</strong> Event Hubs tiers.</p>
 </li>
 </ul>
 <hr>
-<h2>🧠 Concepts Recap</h2>
+<h2>🧠 Key Concepts Comparison</h2>
 
-Term | Kafka Equivalent | Azure Event Hub Term
--- | -- | --
-Topic | Kafka topic | Event Hub
-Consumer Group | Kafka consumer group | Event Hub consumer group
-Broker | Kafka broker | Event Hub Namespace
+Kafka Term | Azure Event Hub Equivalent
+-- | --
+Topic | Event Hub
+Consumer Group | Consumer Group
+Broker | Event Hubs Namespace
 
 
 <hr>
-<h2>📚 Useful Links</h2>
+<h2>🔗 Useful Links</h2>
 <ul>
 <li>
-<p><a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview">Event Hub Kafka Overview</a></p>
+<p>📘 <a href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview">Event Hubs for Kafka Overview</a></p>
 </li>
 <li>
-<p><a href="https://www.nuget.org/packages/Confluent.Kafka">Confluent.Kafka NuGet Package</a></p>
+<p>📦 <a href="https://www.nuget.org/packages/Confluent.Kafka">Confluent.Kafka on NuGet</a></p>
 </li>
 <li>
-<p><a href="https://learn.microsoft.com/en-us/azure/event-hubs/">Azure Event Hubs Documentation</a></p>
+<p>📚 <a href="https://learn.microsoft.com/en-us/azure/event-hubs/">Azure Event Hubs Documentation</a></p>
 </li>
 </ul>
+<hr>
+<h2>💡 Tip</h2>
+<p>Use <strong>Event Hub with Kafka clients</strong> if:</p>
+<ul>
+<li>
+<p>You want Kafka functionality without managing Kafka servers.</p>
+</li>
+<li>
+<p>You are building a real-time event streaming platform with <strong>.NET</strong>, <strong>IoT</strong>, or <strong>log ingestion</strong> use cases.</p>
+</li>
+</ul>
+<hr>
 <pre><code>
 ---
 
-✅ Save this as `azure-event-hub-kafka-dotnet.md` in your GitHub repository.
+✅ You can now:
 
-Let me know if you want a **Kafka + Event Hub Docker testing setup**, or to integrate this into **GitHub Pages with a sidebar navigation**.
+- Save it as `README.md` or `azure-event-hub-kafka-dotnet.md`
+- Add it to your GitHub Pages documentation repo
+- Or integrate it into Docusaurus/Jekyll-based GitHub Pages
+
+Let me know if you'd like a visual architecture diagram or Docker-based Kafka local test project too.
 </code></pre></body></html><!--EndFragment-->
 </body>
-</html>Here's the **enhanced Markdown version** of your **Azure Event Hub documentation**, including **Apache Kafka-compatible .NET Core code snippets** for both **Sender** (Producer) and **Receiver** (Consumer), fully compatible with **GitHub Markdown**.
-
-Save it as `azure-event-hub-kafka-dotnet.md`:
+</html>Sure! Below is the **GitHub-compatible Markdown documentation** for **Azure Event Hub with Apache Kafka using .NET Core**, suitable for use in a `README.md` or documentation page in your GitHub Pages site.
 
 ---
 
 ````markdown
 # 📘 Azure Event Hub with Apache Kafka - .NET Core Guide
 
-Azure Event Hub is a fully managed, real-time data ingestion service that also offers **Kafka protocol compatibility**. This allows you to use **Apache Kafka SDKs**, including **Confluent.Kafka**, with **Azure Event Hubs**.
+This documentation demonstrates how to use **Azure Event Hub** as a **Kafka-compatible endpoint** using the **Confluent.Kafka** client in **.NET Core**.
+
+Azure Event Hub supports the Kafka protocol, allowing you to integrate it with Kafka-based applications without running your own Kafka infrastructure.
 
 ---
 
 ## ✅ Prerequisites
 
-- Azure Event Hubs Namespace with Kafka enabled.
-- Event Hub name (works like a Kafka topic).
-- SAS key or Azure AD credentials.
+- An **Azure Event Hub Namespace** with Kafka protocol **enabled** (default).
+- An **Event Hub** (which acts like a Kafka topic).
+- **SAS policy & connection string** with send/receive permissions.
 - Install NuGet package:
 
 ```bash
@@ -155,9 +178,9 @@ dotnet add package Confluent.Kafka
 
 ---
 
-## 📥 Kafka Producer (.NET Core)
+## 📥 Kafka Producer in .NET Core
 
-### 🔹 Send Events to Event Hub using Kafka Protocol
+This sends messages to Azure Event Hub using Kafka protocol.
 
 ```csharp
 using Confluent.Kafka;
@@ -187,9 +210,9 @@ for (int i = 0; i < 5; i++)
 
 ---
 
-## 📤 Kafka Consumer (.NET Core)
+## 📤 Kafka Consumer in .NET Core
 
-### 🔹 Receive Events from Event Hub using Kafka Protocol
+This receives messages from Azure Event Hub using Kafka protocol.
 
 ```csharp
 using Confluent.Kafka;
@@ -231,35 +254,52 @@ catch (OperationCanceledException)
 
 ---
 
-## ⚠️ Important Notes
+## 📌 Important Notes
 
-* Kafka protocol access uses **port 9093 over TLS**.
-* SASL/PLAIN mechanism is required; the username must be **`$ConnectionString`**, and the password is your **connection string**.
-* You must **enable Kafka protocol** on your Event Hub namespace (this is on by default).
-
----
-
-## 🧠 Concepts Recap
-
-| Term           | Kafka Equivalent     | Azure Event Hub Term     |
-| -------------- | -------------------- | ------------------------ |
-| Topic          | Kafka topic          | Event Hub                |
-| Consumer Group | Kafka consumer group | Event Hub consumer group |
-| Broker         | Kafka broker         | Event Hub Namespace      |
+* Kafka-compatible endpoint is accessed via port **9093 (TLS)**.
+* Username should be **`$ConnectionString`**.
+* Password should be your **Event Hub connection string**.
+* Event Hub name = Kafka topic name.
+* Kafka support is enabled by default on **Standard** and **Dedicated** Event Hubs tiers.
 
 ---
 
-## 📚 Useful Links
+## 🧠 Key Concepts Comparison
 
-* [[Event Hub Kafka Overview](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview)](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview)
-* [[Confluent.Kafka NuGet Package](https://www.nuget.org/packages/Confluent.Kafka)](https://www.nuget.org/packages/Confluent.Kafka)
-* [[Azure Event Hubs Documentation](https://learn.microsoft.com/en-us/azure/event-hubs/)](https://learn.microsoft.com/en-us/azure/event-hubs/)
+| Kafka Term     | Azure Event Hub Equivalent |
+| -------------- | -------------------------- |
+| Topic          | Event Hub                  |
+| Consumer Group | Consumer Group             |
+| Broker         | Event Hubs Namespace       |
+
+---
+
+## 🔗 Useful Links
+
+* 📘 [[Event Hubs for Kafka Overview](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview)](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-for-kafka-ecosystem-overview)
+* 📦 [[Confluent.Kafka on NuGet](https://www.nuget.org/packages/Confluent.Kafka)](https://www.nuget.org/packages/Confluent.Kafka)
+* 📚 [[Azure Event Hubs Documentation](https://learn.microsoft.com/en-us/azure/event-hubs/)](https://learn.microsoft.com/en-us/azure/event-hubs/)
+
+---
+
+## 💡 Tip
+
+Use **Event Hub with Kafka clients** if:
+
+* You want Kafka functionality without managing Kafka servers.
+* You are building a real-time event streaming platform with **.NET**, **IoT**, or **log ingestion** use cases.
+
+---
 
 ```
 
 ---
 
-✅ Save this as `azure-event-hub-kafka-dotnet.md` in your GitHub repository.
+✅ You can now:
 
-Let me know if you want a **Kafka + Event Hub Docker testing setup**, or to integrate this into **GitHub Pages with a sidebar navigation**.
+- Save it as `README.md` or `azure-event-hub-kafka-dotnet.md`
+- Add it to your GitHub Pages documentation repo
+- Or integrate it into Docusaurus/Jekyll-based GitHub Pages
+
+Let me know if you'd like a visual architecture diagram or Docker-based Kafka local test project too.
 ```
