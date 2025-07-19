@@ -80,7 +80,9 @@ await sender.SendMessageAsync(message);
 
 Console.WriteLine("Message sent to Queue");
 
+##Receive a message
 
+```
 using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
@@ -102,9 +104,9 @@ await processor.StartProcessingAsync();
 Console.ReadLine();
 await processor.StopProcessingAsync();
 
-***Topic and Subscription – Publish/Subscribe***
+###Topic and Subscription – Publish/Subscribe
 
-Send Message to Topic
+###Send Message to Topic
 ```
 using Azure.Messaging.ServiceBus;
 
@@ -116,7 +118,7 @@ await sender.SendMessageAsync(message);
 
 Console.WriteLine("Message sent to Topic");
 
-Receiva a message from Topic Subscription
+###Receiva a message from Topic Subscription
 
 ```
 using Azure.Messaging.ServiceBus;
@@ -141,7 +143,7 @@ Console.ReadLine();
 await processor.StopProcessingAsync();
 
 
-Read from dead letter queue:
+###Read from dead letter queue:
 
 ```using Azure.Messaging.ServiceBus;
 
