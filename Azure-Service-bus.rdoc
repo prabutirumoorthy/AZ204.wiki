@@ -67,9 +67,37 @@ This guide provides basic usage examples of Azure Service Bus, including Queue, 
 - Azure Service Bus Namespace with a Queue and a Topic + Subscription.
 - Install NuGet Package:
 
+Great! Below is your full **Azure Service Bus documentation** with the C# code blocks **properly formatted for Markdown** using fenced code blocks (` ```csharp `), which makes them display with syntax highlighting on GitHub Pages or any Markdown renderer like Docusaurus, MkDocs, or Jekyll.
+
+---
+
+### ✅ Final Markdown File (`azure-service-bus.md`)
+
+````markdown
+# 📘 Azure Service Bus Documentation
+
+This guide provides basic usage examples of Azure Service Bus, including Queue, Topic/Subscription, and Dead Letter Queue (DLQ) handling using the `Azure.Messaging.ServiceBus` package.
+
+---
+
+## ✅ Prerequisites
+
+- Azure Service Bus Namespace with a Queue and a Topic + Subscription.
+- Install NuGet Package:
+
 ```bash
 dotnet add package Azure.Messaging.ServiceBus
+````
 
+* Connection String from Azure Portal (Namespace level).
+
+---
+
+## 📦 Queue – Send and Receive
+
+### 🔹 Send Message to Queue
+
+```csharp
 using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
@@ -79,10 +107,11 @@ var message = new ServiceBusMessage("Hello Azure Queue!");
 await sender.SendMessageAsync(message);
 
 Console.WriteLine("Message sent to Queue");
-
-##Receive a message
-
 ```
+
+### 🔹 Receive Message from Queue
+
+```csharp
 using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
@@ -103,11 +132,15 @@ processor.ProcessErrorAsync += async args =>
 await processor.StartProcessingAsync();
 Console.ReadLine();
 await processor.StopProcessingAsync();
-
-###Topic and Subscription – Publish/Subscribe
-
-###Send Message to Topic
 ```
+
+---
+
+## 📬 Topic and Subscription – Publish/Subscribe
+
+### 🔹 Send Message to Topic
+
+```csharp
 using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
@@ -117,10 +150,11 @@ var message = new ServiceBusMessage("Hello Topic Subscriber!");
 await sender.SendMessageAsync(message);
 
 Console.WriteLine("Message sent to Topic");
-
-###Receiva a message from Topic Subscription
-
 ```
+
+### 🔹 Receive Message from Subscription
+
+```csharp
 using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
@@ -141,11 +175,26 @@ processor.ProcessErrorAsync += async args =>
 await processor.StartProcessingAsync();
 Console.ReadLine();
 await processor.StopProcessingAsync();
+```
 
+---
 
-###Read from dead letter queue:
+## ❌ Dead Letter Queue (DLQ) – Handling Poison Messages
 
-```using Azure.Messaging.ServiceBus;
+### 🔹 Force Dead-Lettering (Reject Message)
+
+```csharp
+processor.ProcessMessageAsync += async args =>
+{
+    // Simulate rejection
+    await args.DeadLetterMessageAsync(args.Message, "Processing error", "Invalid message format");
+};
+```
+
+### 🔹 Read from Dead Letter Queue
+
+```csharp
+using Azure.Messaging.ServiceBus;
 
 var client = new ServiceBusClient("<connection-string>");
 var dlqReceiver = client.CreateReceiver("sample-queue", new ServiceBusReceiverOptions
@@ -160,3 +209,45 @@ foreach (var msg in dlqMessages)
     Console.WriteLine($"DLQ Message: {msg.Body}");
     await dlqReceiver.CompleteMessageAsync(msg);
 }
+```
+
+---
+
+## 🔧 Advanced Options
+
+### 📊 Message Properties (Metadata)
+
+```csharp
+var message = new ServiceBusMessage("Data Payload")
+{
+    Subject = "Invoice",
+    ApplicationProperties =
+    {
+        ["UserId"] = 123,
+        ["IsUrgent"] = true
+    }
+};
+```
+
+### 🛡️ Retry & Timeout Configuration
+
+```csharp
+var client = new ServiceBusClient("<connection-string>", new ServiceBusClientOptions
+{
+    RetryOptions = new ServiceBusRetryOptions
+    {
+        MaxRetries = 5,
+        Delay = TimeSpan.FromSeconds(2),
+        MaxDelay = TimeSpan.FromSeconds(10),
+        Mode = ServiceBusRetryMode.Exponential
+    }
+});
+```
+
+---
+
+## 📚 Useful Links
+
+* [Azure Service Bus Docs](https://learn.microsoft.com/en-us/azure/service-bus-messaging/)
+* [NuGet Package](https://www.nuget.org/packages/Azure.Messaging.ServiceBus/)
+* [Samples on GitHub](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/servicebus)
