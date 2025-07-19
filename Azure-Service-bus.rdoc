@@ -67,11 +67,6 @@ This guide provides basic usage examples of Azure Service Bus, including Queue, 
 - Azure Service Bus Namespace with a Queue and a Topic + Subscription.
 - Install NuGet Package:
 
-Great! Below is your full **Azure Service Bus documentation** with the C# code blocks **properly formatted for Markdown** using fenced code blocks (` ```csharp `), which makes them display with syntax highlighting on GitHub Pages or any Markdown renderer like Docusaurus, MkDocs, or Jekyll.
-
----
-
-### ✅ Final Markdown File (`azure-service-bus.md`)
 
 ````markdown
 # 📘 Azure Service Bus Documentation
